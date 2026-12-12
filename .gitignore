@@ -1,0 +1,7 @@
+*.pem
+*.key
+wazuh-passwords.txt
+wazuh-install-files/
+.env
+*.secret
+*.log
