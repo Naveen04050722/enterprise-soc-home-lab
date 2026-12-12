@@ -13,7 +13,7 @@ incident response.
 
 - Host OS: Windows 11
 - Virtualization: Oracle VirtualBox
-- Server OS: Ubuntu Server 24.04 LTS
+- Server OS: Ubuntu Server 26.04.1 LTS
 - SIEM: Wazuh
 - Endpoint Monitoring: Sysmon
 - Detection Framework: MITRE ATT&CK
@@ -29,7 +29,7 @@ incident response.
 
 ## Implementation Progress
 
-- [x] VirtualBox installed
+- [ ] VirtualBox installed
 - [ ] Ubuntu Server deployed
 - [ ] SSH configured
 - [ ] Wazuh installed
