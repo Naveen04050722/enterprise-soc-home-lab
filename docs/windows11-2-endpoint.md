@@ -61,3 +61,16 @@ Further investigation is required to determine whether the event originated from
 ## 7. Project Outcome
 
 Successfully integrated a second Windows 11 endpoint into the Enterprise SOC Home Lab and verified centralized Windows authentication-failure monitoring using Wazuh.
+## 8. Evidence and Screenshots
+
+### Agent Registration
+![Agent Registration](../screenshots/windows11-2/agent-registration.png)
+
+### Failed Login Alert
+![Failed Login Alert](../screenshots/windows11-2/failed-login-alert.png)
+
+### Windows Security Event 4625
+![Windows Event 4625](../screenshots/windows11-2/windows-event-4625.png)
+
+### Wazuh Agent Service
+![Wazuh Agent Running](../screenshots/windows11-2/wazuh-agent-running.png)
