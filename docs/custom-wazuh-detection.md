@@ -45,3 +45,14 @@ Successfully created, validated, and deployed a custom Wazuh rule. Verified that
 - Correlate failed and successful logons.
 - Improve alert triage and incident documentation.
 - Develop custom detection rules for additional Windows security events.
+
+## Detection Evidence
+
+### Rule 100100 – Windows Failed Logon
+![Rule 100100](../screenshots/windows11-2/rule-100100.png)
+
+### Rule 100101 – Repeated Authentication Failures
+![Rule 100101](../screenshots/windows11-2/rule-100101.png)
+
+### Rule 100101 – Detailed Alert
+![Rule 100101 Details](../screenshots/windows11-2/rule-100101-details.png)
