@@ -1,3 +1,4 @@
+
 # Windows 11-2 Endpoint Integration – Enterprise SOC Home Lab
 
 ## 1. Endpoint Overview
@@ -42,7 +43,7 @@ The substatus 0xC000006A indicates an incorrect password.
 
 The source address 127.0.0.1 indicates that the event was recorded as originating locally. It does not establish remote attack activity.
 
-The Wazuh rule fired six times. This indicates repeated alert matches, not necessarily six distinct malicious attempts.
+The original Wazuh rule fired six times. This indicates repeated alert matches, not necessarily six distinct malicious attempts.
 
 ## 5. SOC Analyst Assessment
 
