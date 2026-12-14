@@ -54,3 +54,37 @@ In Progress
 ## Disclaimer
 
 For educational purposes and authorized security monitoring only.
+
+---
+
+## SOC Lab Screenshots
+
+### 1. Wazuh Services
+Shows the status of Wazuh Manager, Indexer, and Dashboard.
+
+![Wazuh Services](screenshots/01-wazuh-services.png)
+
+### 2. Wazuh Dashboard
+Security monitoring dashboard and alert overview.
+
+![Wazuh Dashboard](screenshots/02-wazuh-dashboard.png)
+
+### 3. Sysmon Alerts JSON
+Sysmon events received and processed by Wazuh.
+
+![Sysmon Alerts JSON](screenshots/03-sysmon-alerts-json.png)
+
+### 4. Active Agents
+Connected Wazuh agents and their status.
+
+![Active Agents](screenshots/04-active-agents.png)
+
+### 5. Windows Services
+Wazuh Agent and Sysmon service status on Windows.
+
+![Windows Services](screenshots/05-windows-services.png)
+
+### 6. Sysmon Events
+Windows Sysmon event monitoring, including process creation.
+
+![Sysmon Events](screenshots/06-sysmon-events.png)
