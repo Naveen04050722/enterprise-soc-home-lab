@@ -44,3 +44,10 @@ The `windows11-2/` directory contains endpoint-specific evidence:
 ## 5. Evidence Integrity
 
 Screenshots support the technical documentation and incident reports. They should be consistent with the underlying Wazuh alerts, Windows events, and investigation findings.
+
+## 4. Windows Brute-Force Detection Evidence
+
+| Screenshot | Description |
+|---|---|
+| `07-IR-005-brute-force-alert.png` | Wazuh Level 10 alert confirming custom rule 100101 detected repeated failed Windows logons for the controlled `SOC_LAB_TEST` account. |
+
