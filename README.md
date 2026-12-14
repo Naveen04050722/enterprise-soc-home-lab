@@ -224,7 +224,11 @@ enterprise-soc-home-lab/
 │   ├── IR-001-Windows-Failed-Logins.md
 │   ├── IR-002-Windows-Brute-Force-Detection.md
 │   ├── IR-003-Windows-Authentication-Activity-Investigation.md
-│   └── IR-004-RustDesk-Process-Detection.md
+│   ├── IR-004-RustDesk-Process-Detection.md
+│   └── IR-005-Windows-Brute-Force-Detection.md
+│
+├── evidence/
+│   └── IR-005-brute-force-alert.json
 │
 ├── screenshots/
 │   ├── windows11-2/
