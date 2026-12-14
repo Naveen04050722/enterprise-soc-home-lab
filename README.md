@@ -124,6 +124,7 @@ The following investigation reports document the alert analysis and evidence col
 | IR-002 | [Windows Brute-Force Detection](incident-reports/IR-002-Windows-Brute-Force-Detection.md) |
 | IR-003 | [Windows Authentication Activity Investigation](incident-reports/IR-003-Windows-Authentication-Activity-Investigation.md) |
 | IR-004 | [RustDesk Process Detection](incident-reports/IR-004-RustDesk-Process-Detection.md) |
+| IR-005 | [Windows Brute-Force Detection](incident-reports/IR-005-Windows-Brute-Force-Detection.md) |
 
 ### Investigation methodology
 
@@ -167,6 +168,8 @@ Screenshots provide evidence of the deployed infrastructure and event collection
 ![Sysmon Alerts JSON](screenshots/03-sysmon-alerts-json.png)
 
 ### Additional endpoint evidence
+
+![IR-005 Brute-Force Detection Alert](screenshots/07-IR-005-brute-force-alert.png)
 
 See the [Windows endpoint screenshot collection](screenshots/windows11-2/).
 
@@ -252,9 +255,9 @@ Planned enhancements:
 
 **Current status: In Progress**
 
-The Wazuh infrastructure, Windows agent connectivity, Sysmon event collection, and initial incident investigations have been implemented and tested.
+The Wazuh infrastructure, Windows agent connectivity, Sysmon event collection, and custom Windows authentication detections have been implemented and tested. Custom rules 100100 and 100101 were validated using controlled failed-logon activity. The Level 10 alert is documented in IR-005 with supporting JSON and screenshot evidence.
 
-Remaining work focuses on custom detection engineering, additional validation, and final project documentation.
+Remaining work includes expanding detection coverage, additional controlled testing, alert tuning, and final documentation review.
 
 ## 12. Disclaimer
 
