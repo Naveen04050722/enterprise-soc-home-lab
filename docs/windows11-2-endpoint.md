@@ -1,5 +1,4 @@
-
-# Windows 11-2 Endpoint Integration – Enterprise SOC Home Lab
+# Windows 11 Endpoint Integration — Enterprise SOC Home Lab
 
 ## 1. Endpoint Overview
 
@@ -8,60 +7,86 @@
 | Endpoint Name | windows11-2 |
 | Operating System | Windows 11 |
 | Agent ID | 002 |
-| Endpoint IP | 192.168.1.43 |
-| SIEM Platform | Wazuh 4.14.11 |
+| SIEM Platform | Wazuh 4.14 |
 | Agent Status | Active |
-| Deployment Type | Remote Windows Endpoint |
+| Deployment Type | Physical Windows 11 host |
+| Monitoring | Windows Security Events and Sysmon |
 
 ## 2. Wazuh Agent Integration
 
-The Windows 11-2 endpoint was successfully integrated with the centralized Wazuh Manager.
+The Windows 11 host was integrated with the centralized Ubuntu-based Wazuh server.
 
-The endpoint communicates with the Ubuntu-based Wazuh server over the local network.
+The Wazuh Agent communicates with the manager over TCP port 1514.
 
-## 3. Security Event Detection
+Agent connectivity was verified using:
+- Windows Wazuh Agent service status.
+- TCP connectivity testing.
+- Wazuh agent registration and active status.
+- Agent log confirmation of successful manager connection.
 
-**Detected Event:** Windows Authentication Failure
+## 3. Security Event Collection
+
+The endpoint collects:
+
+### Windows Security Events
+- Event ID 4624 — Successful logon.
+- Event ID 4625 — Failed logon.
+
+### Sysmon Events
+- Event ID 1 — Process creation.
+- Event ID 5 — Process termination.
+
+Sysmon Operational events are collected through the Wazuh Agent event channel configuration.
+
+## 4. Custom Detection Rules
+
+| Rule ID | Description | Severity |
+|---|---|---|
+| 100100 | Windows authentication failure | Level 8 |
+| 100101 | Repeated authentication failures | Level 10 |
+
+Rule 100101 identifies five matching failed logons for the same target username within 120 seconds.
+
+These detections indicate suspicious authentication patterns and require analyst investigation before malicious activity is confirmed.
+
+## 5. Authentication Event Investigation
+
+**Investigated event:** Windows Event ID 4625
 
 | Property | Value |
 |---|---|
-| Windows Event ID | 4625 |
 | Wazuh Rule ID | 60122 |
-| Alert Level | 5 |
 | Target Username | User |
 | Logon Type | 2 |
 | Failure Status | 0xC000006D |
-| Failure SubStatus | 0xC000006A |
+| Failure Substatus | 0xC000006A |
 | Source Address | 127.0.0.1 |
 | Process | svchost.exe |
 
-## 4. Investigation
+The failure substatus indicates an incorrect password.
 
-Windows Security Event ID 4625 indicates a failed logon attempt.
+The loopback source address indicates local-origin event information and does not establish remote attack activity.
 
-The substatus 0xC000006A indicates an incorrect password.
+The original Wazuh rule generated six alert matches. This does not necessarily establish six distinct malicious attempts.
 
-The source address 127.0.0.1 indicates that the event was recorded as originating locally. It does not establish remote attack activity.
+## 6. SOC Analyst Assessment
 
-The original Wazuh rule fired six times. This indicates repeated alert matches, not necessarily six distinct malicious attempts.
+The investigation demonstrates successful collection and analysis of Windows authentication events.
 
-## 5. SOC Analyst Assessment
+Potential explanations include:
+- Incorrect user credentials.
+- An application or service using outdated credentials.
+- Other suspicious authentication activity.
 
-The alert demonstrates successful collection and analysis of Windows authentication events through Wazuh.
+Further correlation is required before assigning a malicious classification.
 
-Further investigation is required to determine whether the event originated from user error, an application using outdated credentials, or suspicious activity.
+## 7. Recommended Investigation
 
-## 6. Recommended Investigation
-
-- Correlate Event IDs 4624, 4625, 4740 and 4776.
-- Check nearby authentication events.
-- Identify the process or service responsible.
-- Review account lockout status.
+- Correlate Events 4624, 4625, 4740 and 4776.
+- Review surrounding authentication activity.
+- Investigate the process or service associated with the event.
+- Check account lockout information.
 - Document the final incident classification.
-
-## 7. Project Outcome
-
-Successfully integrated a second Windows 11 endpoint into the Enterprise SOC Home Lab and verified centralized Windows authentication-failure monitoring using Wazuh.
 
 ## 8. Evidence and Screenshots
 
@@ -77,10 +102,10 @@ Successfully integrated a second Windows 11 endpoint into the Enterprise SOC Hom
 ### Wazuh Agent Service
 ![Wazuh Agent Running](../screenshots/windows11-2/wazuh-agent-running.png)
 
-## 9. Conclusion
+## 9. Project Outcome
 
-The Windows 11-2 endpoint was successfully integrated into the centralized Wazuh SIEM environment.
+Successfully integrated the Windows 11 host with the centralized Wazuh SIEM environment.
 
-Windows Security Event ID 4625 was collected and analyzed, demonstrating successful endpoint security monitoring and authentication-failure detection.
+Verified Windows authentication event collection, Sysmon telemetry ingestion, custom authentication detection rules, and endpoint monitoring.
 
-Further investigation is required before classifying the event as malicious.
+The lab demonstrates practical SOC monitoring, detection engineering, alert investigation, and incident documentation.
