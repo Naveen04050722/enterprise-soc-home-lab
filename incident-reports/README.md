@@ -10,6 +10,7 @@ This directory contains security investigations performed in the Enterprise SOC 
 | IR-002 | Windows Brute-Force Detection | Repeated authentication detection |
 | IR-003 | Windows Authentication Activity Investigation | Authentication event analysis |
 | IR-004 | RustDesk Process Detection | Sysmon process investigation |
+| IR-005 | Windows Brute-Force Detection (Custom Rule) | Wazuh rule 100101 — Level 10 alert |
 
 ## Reports
 
@@ -36,6 +37,12 @@ Analysis of Windows authentication activity and supporting event evidence.
 [View IR-004](IR-004-RustDesk-Process-Detection.md)
 
 Investigation of a command prompt process launched by RustDesk, including process metadata and digital signature verification. The benign interpretation remains provisional pending user confirmation.
+
+### IR-005 — Windows Brute-Force Detection
+
+[View IR-005](IR-005-Windows-Brute-Force-Detection.md)
+
+Controlled validation of custom Wazuh rules 100100 and 100101, including five failed Windows logons correlated within 120 seconds. Supporting JSON alert evidence is stored in `../evidence/IR-005-brute-force-alert.json`.
 
 ## Investigation Documentation Standards
 
