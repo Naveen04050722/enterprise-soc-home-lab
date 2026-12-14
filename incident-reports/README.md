@@ -1,10 +1,55 @@
-# Incident Reports
+# SOC Incident Reports
 
-Store documented security investigations here.
+This directory contains security investigations performed in the Enterprise SOC Home Lab using Wazuh SIEM and Windows endpoint telemetry.
 
-Each report should include:
-- Incident summary
-- Detection evidence
-- Investigation timeline
-- Findings
-- Recommended remediation
+## Incident Report Index
+
+| Report ID | Investigation | Evidence |
+|---|---|---|
+| IR-001 | Windows Failed Logins | Windows authentication events |
+| IR-002 | Windows Brute-Force Detection | Repeated authentication detection |
+| IR-003 | Windows Authentication Activity Investigation | Authentication event analysis |
+| IR-004 | RustDesk Process Detection | Sysmon process investigation |
+
+## Reports
+
+### IR-001 — Windows Failed Logins
+
+[View IR-001](IR-001-Windows-Failed-Logins.md)
+
+Investigation of failed Windows authentication events and related Wazuh alerts.
+
+### IR-002 — Windows Brute-Force Detection
+
+[View IR-002](IR-002-Windows-Brute-Force-Detection.md)
+
+Investigation of repeated authentication failures and possible brute-force activity.
+
+### IR-003 — Windows Authentication Activity Investigation
+
+[View IR-003](IR-003-Windows-Authentication-Activity-Investigation.md)
+
+Analysis of Windows authentication activity and supporting event evidence.
+
+### IR-004 — RustDesk Process Detection
+
+[View IR-004](IR-004-RustDesk-Process-Detection.md)
+
+Investigation of a command prompt process launched by RustDesk, including process metadata and digital signature verification. The benign interpretation remains provisional pending user confirmation.
+
+## Investigation Documentation Standards
+
+Each incident report should include:
+
+- Incident summary.
+- Detection source and rule ID.
+- Affected endpoint.
+- Relevant event details.
+- Investigation timeline.
+- Evidence and screenshots.
+- Analyst assessment.
+- Recommended response or remediation.
+
+## Classification Principle
+
+A detection alert does not automatically confirm malicious activity. Incident classifications must be supported by collected evidence and investigation findings.
