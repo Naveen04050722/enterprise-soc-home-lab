@@ -43,7 +43,7 @@ The lab is designed to demonstrate practical skills relevant to entry-level SOC 
 
 The lab consists of an Ubuntu Server virtual machine hosting Wazuh Manager, Indexer, and Dashboard, with two registered Windows 11 endpoints connected through Wazuh agents.
 
-Sysmon provides detailed process telemetry on endpoints where it is configured. Sysmon process creation telemetry was validated on the `windows11-2` endpoint.
+Sysmon provides detailed process telemetry on endpoints where it is configured. Sysmon process creation telemetry (Event ID 1) was validated on the `windows11-2` endpoint.
 
 ```mermaid
 flowchart TD
@@ -90,11 +90,9 @@ Configured Sysmon event collection through the Windows event channel:
 
 `Microsoft-Windows-Sysmon/Operational`
 
-Sysmon process creation telemetry (Event ID 1) was validated on the `windows11-2` endpoint. Other Sysmon event types depend on the configured Sysmon policy and collection settings.
+Sysmon provides detailed process telemetry on endpoints where it is configured. Sysmon process creation telemetry (Event ID 1) was validated on the `windows11-2` endpoint.
 
 Windows Security authentication events are collected separately through configured Windows event channels.
-
-### Additional monitoring
 
 The Wazuh agent supports additional monitoring capabilities, subject to configuration and validation:
 
