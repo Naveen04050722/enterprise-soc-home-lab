@@ -10,10 +10,10 @@ Develop practical SOC skills through centralized Windows endpoint monitoring, se
 |---|---|
 | SIEM | Wazuh 4.14 |
 | Server | Ubuntu Server |
-| Endpoint | Windows 11 |
+| Endpoints | Windows 11 host and Windows 11 VirtualBox VM |
 | Endpoint Monitoring | Wazuh Agent |
 | Process Monitoring | Sysmon |
-| Detection | Wazuh Rules |
+| Detection | Built-in and custom Wazuh Rules |
 
 ## 3. Implemented Detection Scenarios
 
@@ -55,6 +55,26 @@ These are built-in Wazuh rules, not custom rules created by this project.
 
 Alert investigation included examining process paths, command lines, parent processes, and file signature information.
 
+### Scenario 5 — Encoded PowerShell Execution
+
+- Sysmon Event ID: 1 — Process Creation
+- Built-in Wazuh Rule: 92057
+- Severity: Level 12
+- Detection: PowerShell process execution using a Base64-encoded command.
+- MITRE ATT&CK: T1059.001 — PowerShell
+- Endpoint: Windows 11-2 VirtualBox VM
+- Agent ID: 002
+
+A controlled lab simulation executed a harmless Base64-encoded PowerShell command containing the marker `SOC_LAB_POWERSHELL_TEST`.
+
+Wazuh successfully generated an alert using built-in rule 92057. The event was investigated and documented in:
+
+- `incident-reports/IR-006-Encoded-PowerShell-Execution.md`
+- `evidence/IR-006-encoded-powershell-alert.json`
+- `screenshots/08-IR-006-encoded-powershell-alert.png`
+
+This was an authorized detection test, not a confirmed malicious incident. Rule 92057 is built into Wazuh and was not created by this project.
+
 ## 4. Investigation Methodology
 
 For each detection:
@@ -73,13 +93,13 @@ For each detection:
 Evidence is maintained in:
 
 - `incident-reports/`
+- `evidence/`
 - `screenshots/`
 - `detection-rules/`
 
 ## 6. Planned Improvements
 
 - New local user account creation detection.
-- Suspicious PowerShell activity detection.
 - Windows Defender event monitoring.
 - Additional process and persistence detections.
 - Detection tuning and false-positive reduction.
@@ -87,4 +107,4 @@ Evidence is maintained in:
 
 ## 7. Outcome
 
-The lab demonstrates practical Windows endpoint monitoring, Wazuh detection engineering, Sysmon telemetry analysis, authentication investigation, and incident documentation.
+The lab demonstrates practical Windows endpoint monitoring, Wazuh detection engineering, Sysmon telemetry analysis, authentication and process execution investigation, MITRE ATT&CK mapping, and incident documentation.
