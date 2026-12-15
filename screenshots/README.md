@@ -51,3 +51,9 @@ Screenshots support the technical documentation and incident reports. They shoul
 |---|---|
 | `07-IR-005-brute-force-alert.png` | Wazuh Level 10 alert confirming custom rule 100101 detected repeated failed Windows logons for the controlled `SOC_LAB_TEST` account. |
 
+
+## 08 — IR-006 Encoded PowerShell Detection
+
+Evidence of Wazuh built-in rule 92057 detecting encoded PowerShell execution on the `windows11-2` endpoint. The alert was generated at Level 12 and mapped to MITRE ATT&CK T1059.001.
+
+File: `08-IR-006-encoded-powershell-alert.png`

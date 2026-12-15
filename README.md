@@ -173,6 +173,8 @@ Screenshots provide evidence of the deployed infrastructure and event collection
 
 ![IR-005 Brute-Force Detection Alert](screenshots/07-IR-005-brute-force-alert.png)
 
+![IR-006 Encoded PowerShell Detection Alert](screenshots/08-IR-006-encoded-powershell-alert.png)
+
 See the [Windows endpoint screenshot collection](screenshots/windows11-2/).
 
 ## 8. Challenges and Troubleshooting
@@ -235,6 +237,8 @@ enterprise-soc-home-lab/
 │   └── IR-006-encoded-powershell-alert.json
 │
 ├── screenshots/
+│   ├── 07-IR-005-brute-force-alert.png
+│   ├── 08-IR-006-encoded-powershell-alert.png
 │   ├── windows11-2/
 │   └── README.md
 │
