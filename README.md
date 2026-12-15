@@ -302,27 +302,17 @@ Planned enhancements:
 
 **Current status: Core lab implemented and operational; future enhancements planned.**
 
-### Implemented and tested
+### Post-restart verification
 
-- Wazuh Manager, Indexer, and Dashboard deployed on Ubuntu Server.
-- Two Windows agents registered and shown as active.
-- Windows Security telemetry collected from both registered endpoints.
-- Sysmon process creation telemetry validated on the `windows11-2` endpoint.
-- Sysmon process creation events collected and investigated.
-- JSON archive logging enabled for event investigation.
-- Custom Windows authentication rules 100100 and 100101 validated with controlled failed-logon activity.
-- Built-in Sysmon rules 92052 and 92057 investigated.
-- Controlled encoded PowerShell test detected by rule 92057.
-- Six incident investigation reports documented.
-- Supporting screenshots and raw JSON evidence committed to the repository.
+- Wazuh Manager, Indexer, and Dashboard confirmed active after restart.
+- Both Windows endpoint agents confirmed active after restart.
+- Existing Windows event collection and detection validations retained.
 
-### Remaining improvements
+### Optional future enhancements
 
-- Review and tune noisy detections, including rule 92032.
-- Expand custom detection engineering with additional Windows, PowerShell, and endpoint security use cases.
-- Review documentation, screenshots, and repository links.
-- Improve dashboards, threat-hunting exercises, and response playbooks.
-- Perform final end-to-end project validation.
+- Expand monitoring coverage to additional endpoints.
+- Implement and validate additional capabilities such as File Integrity Monitoring (FIM) and Security Configuration Assessment (SCA).
+- Investigate and tune noisy detections, including Wazuh rule 92032.
 
 ## 12. Disclaimer
 
