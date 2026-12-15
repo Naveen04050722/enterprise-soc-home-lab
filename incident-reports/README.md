@@ -11,6 +11,7 @@ This directory contains security investigations performed in the Enterprise SOC 
 | IR-003 | Windows Authentication Activity Investigation | Authentication event analysis |
 | IR-004 | RustDesk Process Detection | Sysmon process investigation |
 | IR-005 | Windows Brute-Force Detection (Custom Rule) | Wazuh rule 100101 — Level 10 alert |
+| IR-006 | Encoded PowerShell Execution Detection | Wazuh rule 92057 — Level 12 alert |
 
 ## Reports
 
@@ -43,6 +44,12 @@ Investigation of a command prompt process launched by RustDesk, including proces
 [View IR-005](IR-005-Windows-Brute-Force-Detection.md)
 
 Controlled validation of custom Wazuh rules 100100 and 100101, including five failed Windows logons correlated within 120 seconds. Supporting JSON alert evidence is stored in `../evidence/IR-005-brute-force-alert.json`.
+
+### IR-006 — Encoded PowerShell Execution Detection
+
+[View IR-006](IR-006-Encoded-PowerShell-Execution.md)
+
+Controlled validation of encoded PowerShell execution detection using Sysmon Event ID 1 and Wazuh built-in rule 92057. Supporting JSON evidence is stored in `../evidence/IR-006-encoded-powershell-alert.json`.
 
 ## Investigation Documentation Standards
 

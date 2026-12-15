@@ -109,10 +109,11 @@ The following built-in Wazuh Sysmon rules have been investigated during lab test
 |---|---|---|
 | 92032 | Suspicious Windows command-shell execution | T1059.003, T1087 |
 | 92052 | Command Prompt started by an abnormal process | T1059.003 |
+| 92057 | Encoded PowerShell execution | T1059.001 |
 
 **Important:** These are existing Wazuh rules from its Sysmon ruleset. They are not custom rules created for this project.
 
-Custom detection engineering and additional controlled detection tests are part of the remaining project work.
+Rule 92057 was also validated during a controlled encoded PowerShell test on Windows 11-2. It generated a Level 12 alert and is documented in IR-006. This is a built-in Wazuh rule, not a custom rule.
 
 ## 6. Incident Investigations
 
@@ -125,6 +126,7 @@ The following investigation reports document the alert analysis and evidence col
 | IR-003 | [Windows Authentication Activity Investigation](incident-reports/IR-003-Windows-Authentication-Activity-Investigation.md) |
 | IR-004 | [RustDesk Process Detection](incident-reports/IR-004-RustDesk-Process-Detection.md) |
 | IR-005 | [Windows Brute-Force Detection](incident-reports/IR-005-Windows-Brute-Force-Detection.md) |
+| IR-006 | [Encoded PowerShell Execution Detection](incident-reports/IR-006-Encoded-PowerShell-Execution.md) |
 
 ### Investigation methodology
 
@@ -225,10 +227,12 @@ enterprise-soc-home-lab/
 │   ├── IR-002-Windows-Brute-Force-Detection.md
 │   ├── IR-003-Windows-Authentication-Activity-Investigation.md
 │   ├── IR-004-RustDesk-Process-Detection.md
-│   └── IR-005-Windows-Brute-Force-Detection.md
+│   ├── IR-005-Windows-Brute-Force-Detection.md
+│   └── IR-006-Encoded-PowerShell-Execution.md
 │
 ├── evidence/
-│   └── IR-005-brute-force-alert.json
+│   ├── IR-005-brute-force-alert.json
+│   └── IR-006-encoded-powershell-alert.json
 │
 ├── screenshots/
 │   ├── windows11-2/
@@ -259,9 +263,9 @@ Planned enhancements:
 
 **Current status: In Progress**
 
-The Wazuh infrastructure, Windows agent connectivity, Sysmon event collection, and custom Windows authentication detections have been implemented and tested. Custom rules 100100 and 100101 were validated using controlled failed-logon activity. The Level 10 alert is documented in IR-005 with supporting JSON and screenshot evidence.
+The Wazuh infrastructure, Windows agent connectivity, and Sysmon event collection have been implemented and tested. Custom Windows authentication rules 100100 and 100101 were validated using controlled failed-logon activity and documented in IR-005. Built-in Sysmon rule 92057 was validated using a controlled encoded PowerShell test and documented in IR-006 with supporting JSON evidence.
 
-Remaining work includes expanding detection coverage, additional controlled testing, alert tuning, and final documentation review.
+Remaining work includes collecting final screenshots, reviewing all documentation and evidence, checking repository consistency, and performing final project validation.
 
 ## 12. Disclaimer
 
