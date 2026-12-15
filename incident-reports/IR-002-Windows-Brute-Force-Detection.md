@@ -173,3 +173,37 @@ The detection was successful in a controlled environment. No evidence in this al
 **Project:** Enterprise SOC Home Lab  
 **SIEM:** Wazuh 4.14.11  
 **Detection Rule:** 100101
+
+## 10. Follow-up Validation – December 15, 2026
+
+### Objective
+To revalidate the Windows failed-logon detection and correlation rules using a controlled authentication-failure simulation.
+
+### Test Details
+
+| Field | Result |
+|---|---|
+| Test Date | December 15, 2026 |
+| Endpoint | windows11-2 |
+| Test Account | SOC-Lab-Test |
+| Windows Event ID | 4625 |
+| Custom Detection Rule | 100100 – Level 8 |
+| Correlation Rule | 100101 – Level 10 |
+| Detection Threshold | 5 failures within 120 seconds |
+| MITRE ATT&CK | T1110 – Brute Force |
+| Source Address | ::1 (local loopback) |
+| Result | PASS |
+
+### Validation Results
+
+- Windows Security Event ID 4625 events were successfully collected by the Wazuh agent.
+- Custom rule 100100 generated Level 8 alerts.
+- Correlation rule 100101 detected five failed logons for the same account within the configured 120-second window.
+- Wazuh generated a Level 10 correlation alert.
+- The alert included MITRE ATT&CK technique T1110.
+
+### Conclusion
+
+The December 15 follow-up test successfully revalidated the Windows failed-logon detection pipeline, including event collection, custom rule matching, and frequency-based correlation.
+
+**Note:** The test originated from the local endpoint using the loopback address (::1). It demonstrates controlled local authentication-failure detection, not a confirmed remote brute-force attack.
