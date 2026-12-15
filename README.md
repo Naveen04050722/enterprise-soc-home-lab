@@ -94,8 +94,9 @@ Sysmon provides detailed process telemetry on endpoints where it is configured. 
 
 Windows Security authentication events are collected separately through configured Windows event channels.
 
-The Wazuh agent supports additional monitoring capabilities, subject to configuration and validation:
+### Additional monitoring
 
+The Wazuh agent supports additional monitoring capabilities, subject to configuration and validation:
 - File Integrity Monitoring (FIM).
 - Security Configuration Assessment (SCA).
 - Rootcheck.
