@@ -201,6 +201,10 @@ To revalidate the Windows failed-logon detection and correlation rules using a c
 - Correlation rule 100101 detected five failed logons for the same account within the configured 120-second window.
 - Wazuh generated a Level 10 correlation alert.
 - The alert included MITRE ATT&CK technique T1110.
+  
+### Follow-up Evidence – December 15, 2026
+
+![December 15 Rule 100101 Alert](../screenshots/windows11-2/brute-force-detection-100101.png)
 
 ### Conclusion
 
