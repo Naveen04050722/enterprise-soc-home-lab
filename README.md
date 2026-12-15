@@ -48,13 +48,13 @@ Sysmon provides detailed process telemetry on endpoints where it is configured. 
 ```mermaid
 flowchart TD
     A["Windows 11 Host - Alpha"] --> B["Wazuh Agent 001"]
-    C["Windows 11 Endpoint 2 - DESKTOP-FHKDDVV"] --> D["Sysmon"]
+    C["Windows 11 Endpoint 2 - DESKTOP-FHKDDVV"] --> D["Sysmon - Event ID 1"]
     D --> E["Wazuh Agent 002"]
-    B --> F["Ubuntu Wazuh Server"]
+    B --> F["Ubuntu Server - Wazuh Manager"]
     E --> F
     F --> G["Wazuh Indexer"]
     G --> H["Wazuh Dashboard"]
-    H --> I["Alert Investigation"]
+    H --> I["Alert Monitoring and Investigation"]
     I --> J["Incident Reports and Evidence"]
 ```
 
