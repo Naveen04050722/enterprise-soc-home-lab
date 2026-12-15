@@ -172,6 +172,10 @@ Screenshots and raw event files provide evidence of the deployed infrastructure 
 
 ![Wazuh Dashboard](screenshots/02-wazuh-dashboard.png)
 
+**Sysmon alerts JSON**
+
+![Sysmon Alerts JSON](screenshots/03-sysmon-alerts-json.png)
+
 **Active agents**
 
 ![Active Agents](screenshots/04-active-agents.png)
