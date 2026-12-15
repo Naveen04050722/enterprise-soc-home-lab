@@ -44,7 +44,6 @@ The lab is designed to demonstrate practical skills relevant to entry-level SOC 
 The lab consists of an Ubuntu Server virtual machine hosting Wazuh Manager, Indexer, and Dashboard, with two registered Windows 11 endpoints connected through Wazuh agents.
 
 Sysmon provides detailed process telemetry on endpoints where it is configured. Sysmon process creation telemetry was validated on the `windows11-2` endpoint.
-
 ```mermaid
 flowchart TD
     A["Windows 11 Host - Alpha"] --> C["Wazuh Agent 001"]
