@@ -71,7 +71,7 @@ The Wazuh alert confirmed:
 - Wazuh generated rule 100101 at Level 10.
 - The alert included MITRE ATT&CK technique T1110.
 
-The source addresses in the captured events were local or loopback addresses. This was an authorized lab simulation, not a confirmed external attack.
+The captured events included loopback addresses (`127.0.0.1` and `::1`) and an IPv6 link-local address (`fe80::b088:9378:949:391c`). No public external source IP was shown in the captured records. This was an authorized lab simulation, not a confirmed external attack.
 
 ## 6. Evidence
 
