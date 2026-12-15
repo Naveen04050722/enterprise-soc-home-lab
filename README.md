@@ -47,10 +47,15 @@ Sysmon provides detailed process telemetry on endpoints where it is configured. 
 
 ```mermaid
 flowchart TD
-    A[Windows Endpoint] --> B[Wazuh Agent]
-    B --> C[Wazuh Manager]
-    C --> D[Wazuh Indexer]
-    D --> E[Wazuh Dashboard]
+    A["Windows 11 Host - Alpha"] --> B["Wazuh Agent 001"]
+    C["Windows 11 Endpoint 2 - DESKTOP-FHKDDVV"] --> D["Sysmon"]
+    D --> E["Wazuh Agent 002"]
+    B --> F["Ubuntu Wazuh Server"]
+    E --> F
+    F --> G["Wazuh Indexer"]
+    G --> H["Wazuh Dashboard"]
+    H --> I["Alert Investigation"]
+    I --> J["Incident Reports and Evidence"]
 ```
 
 ### Event collection workflow
