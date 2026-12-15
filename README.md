@@ -4,7 +4,7 @@
 ![Server](https://img.shields.io/badge/Server-Ubuntu-orange)
 ![Endpoint](https://img.shields.io/badge/Endpoint-Windows%2011-blue)
 ![Monitoring](https://img.shields.io/badge/Monitoring-Sysmon-informational)
-![Status](https://img.shields.io/badge/Status-Core%20Lab%20Implemented-yellow)
+![Status](https://img.shields.io/badge/Status-Operational-brightgreen)
 
 ## 1. Executive Summary
 
@@ -300,7 +300,7 @@ Planned enhancements:
 
 ## 11. Project Status
 
-**Current status: Core lab implemented; documentation and validation ongoing.**
+**Current status: Core lab implemented and operational; future enhancements planned.**
 
 ### Implemented and tested
 
