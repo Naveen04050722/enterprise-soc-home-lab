@@ -43,6 +43,7 @@ The lab is designed to demonstrate practical skills relevant to entry-level SOC 
 
 The lab consists of an Ubuntu Server virtual machine hosting Wazuh Manager, Indexer, and Dashboard, with two registered Windows 11 endpoints connected through Wazuh agents. Sysmon provides detailed process telemetry on the endpoint where it is configured.
 
+
 ```mermaid
 flowchart TD
     A["Windows 11 Endpoint 1"] --> B["Sysmon"]
@@ -157,11 +158,12 @@ The following investigation reports document alert analysis and evidence collect
 - Map relevant behavior to MITRE ATT&CK.
 - Record findings, evidence limitations, and response recommendations.
 
+
 ## 7. Screenshots and Technical Evidence
 
 Screenshots and raw event files provide evidence of the deployed infrastructure and selected investigations.
 
-### Wazuh infrastructure
+### Wazuh Infrastructure
 
 **Wazuh services**
 
@@ -175,7 +177,7 @@ Screenshots and raw event files provide evidence of the deployed infrastructure 
 
 ![Active Agents](screenshots/04-active-agents.png)
 
-### Windows endpoint monitoring
+### Windows Endpoint Monitoring
 
 **Windows services**
 
@@ -185,25 +187,22 @@ Screenshots and raw event files provide evidence of the deployed infrastructure 
 
 ![Sysmon Events](screenshots/06-sysmon-events.png)
 
-**Sysmon alert JSON**
-
-![Sysmon Alerts JSON](screenshots/03-sysmon-alerts-json.png)
-
-### Incident evidence
+### Incident Evidence
 
 **IR-005 — Brute-force detection**
 
-![IR-005 Brute-Force Detection Alert](screenshots/07-IR-005-brute-force-alert.png)
+![IR-005 Brute Force Alert](screenshots/07-IR-005-brute-force-alert.png)
 
 [View IR-005 raw JSON evidence](evidence/IR-005-brute-force-alert.json)
 
 **IR-006 — Encoded PowerShell detection**
 
-![IR-006 Encoded PowerShell Detection Alert](screenshots/08-IR-006-encoded-powershell-alert.png)
+![IR-006 Encoded PowerShell Alert](screenshots/08-IR-006-encoded-powershell-alert.png)
 
 [View IR-006 raw JSON evidence](evidence/IR-006-encoded-powershell-alert.json)
 
-See the [Windows endpoint screenshot collection](screenshots/windows11-2/).
+See the [Windows endpoint screenshot collection](screenshots/README.md).
+
 
 ## 8. Challenges and Troubleshooting
 
